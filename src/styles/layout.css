@@ -1,0 +1,86 @@
+/* Page layout: input on the left, output on the right; stacked on narrow screens. */
+
+.workspace {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 56px var(--gutter) 40px;
+    box-sizing: content-box;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+}
+
+.panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel--input {
+    flex: 5 1 380px;
+    gap: 32px;
+}
+
+.panel--output {
+    flex: 7 1 480px;
+    gap: 40px;
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.site-footer {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--gutter) 48px;
+    box-sizing: content-box;
+}
+
+.site-footer__rule {
+    border-top: var(--rule-heavy) solid var(--ink);
+    padding-top: 4px;
+}
+
+.site-footer__rule::after {
+    content: '';
+    display: block;
+    height: var(--rule-thin);
+    background: var(--ink);
+}
+
+.site-footer__row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+@media (max-width: 759px) {
+    .workspace {
+        padding-top: 24px;
+        gap: 36px;
+    }
+
+    .panel--input {
+        gap: 28px;
+    }
+    .panel--output {
+        gap: 36px;
+        flex-basis: 100%;
+    }
+    .section-head h2 {
+        font-size: 14px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    #footerShortcut {
+        display: none;
+    }
+}

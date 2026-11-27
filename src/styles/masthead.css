@@ -1,0 +1,168 @@
+/*
+ * Masthead: the only angled part of the page. Everything you type into or click stays level.
+ * Positions are in px inside a fixed-height box; the header clips anything that runs off.
+ */
+
+.masthead {
+    position: relative;
+    overflow: hidden;
+    height: 480px;
+    border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.masthead__inner {
+    position: relative;
+    max-width: var(--page-max);
+    height: 100%;
+    margin: 0 auto;
+}
+
+.masthead__inner > * {
+    position: absolute;
+    transform-origin: left bottom;
+    white-space: nowrap;
+}
+
+.masthead__title {
+    left: 160px;
+    bottom: 70px;
+    transform: rotate(var(--diagonal));
+    font-size: 112px;
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.masthead__tagline {
+    left: 214px;
+    bottom: 26px;
+    transform: rotate(var(--diagonal));
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+.masthead__rule {
+    bottom: 20px;
+    width: 460px;
+    height: 3px;
+    background: var(--ink);
+    transform: rotate(var(--diagonal));
+    transform-origin: left center;
+}
+
+.masthead__rule--a {
+    left: 640px;
+}
+.masthead__rule--b {
+    left: 676px;
+}
+
+.masthead__methods {
+    left: 670px;
+    bottom: 23px;
+    transform: rotate(var(--diagonal));
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.masthead__bar {
+    left: 840px;
+    bottom: -40px;
+    width: 900px;
+    height: 28px;
+    background: var(--red);
+    transform: rotate(var(--diagonal));
+    transform-origin: left center;
+}
+
+/* Plays once per mix: the bar slides along its own angle and back. */
+.masthead__bar.is-sliding {
+    animation: bar-slide 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes bar-slide {
+    0% {
+        transform: rotate(var(--diagonal)) translateX(0);
+    }
+    40% {
+        transform: rotate(var(--diagonal)) translateX(-140px);
+    }
+    100% {
+        transform: rotate(var(--diagonal)) translateX(0);
+    }
+}
+
+.masthead__intro {
+    right: 0;
+    top: 48px;
+    width: 280px;
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+    background: var(--paper); /* keeps contrast checkers from reading the angled bar as its background */
+}
+
+/* Narrower desktops: the intro would collide with the rules. */
+@media (max-width: 1179px) {
+    .masthead__intro {
+        display: none;
+    }
+}
+
+/* Phones and small tablets: a shallow angle and a short header. */
+@media (max-width: 759px) {
+    .masthead {
+        height: 230px;
+        --diagonal: -14deg;
+    }
+
+    .masthead__title {
+        left: 22px;
+        bottom: 62px;
+        font-size: 52px;
+    }
+
+    .masthead__title br {
+        display: none;
+    }
+
+    .masthead__tagline {
+        left: 30px;
+        bottom: 28px;
+        font-size: 19px; /* large text (bold, 18.66px+), so red on paper passes WCAG AA */
+    }
+
+    .masthead__rule {
+        display: none;
+    }
+
+    .masthead__methods {
+        left: 24px;
+        top: 24px;
+        bottom: auto;
+        transform: none;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+    }
+
+    .masthead__bar {
+        left: 230px;
+        bottom: -6px;
+        width: 260px;
+        height: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .masthead__bar.is-sliding {
+        animation: none;
+    }
+}

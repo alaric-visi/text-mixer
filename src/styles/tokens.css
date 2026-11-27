@@ -1,0 +1,55 @@
+/*
+ * Design tokens — the only place colours, type and rule weights are defined.
+ * Light: warm paper, charcoal ink, one signal red.  Dark: ink paper, warm white, lighter red.
+ * All text pairs meet WCAG AA (4.5:1) at their sizes; see docs/ROADMAP.md, Phase 3.
+ */
+
+:root {
+    color-scheme: light;
+
+    --paper: #f4f1e8;
+    --field: #fbf9f3;
+    --ink: #2e2e2c;
+    --muted: #5f5b53;
+    --rule-soft: #cfc9bb;
+    --red: #c73e2c;
+    --on-red: #ffffff;
+
+    /* Source marks: each also has its own underline style, so colour is never the only signal. */
+    --src-0: #c73e2c;
+    --src-1: #2b5da8;
+    --src-2: #2e7d5b;
+    --src-3: #8a5a00;
+    --src-4: #7b3fa0;
+    --src-5: #2e2e2c;
+
+    --font-sans: 'Jost', 'Futura', 'Avenir Next', system-ui, sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --rule-heavy: 4px;
+    --rule-mid: 2px;
+    --rule-thin: 1px;
+
+    --page-max: 1200px;
+    --gutter: clamp(20px, 4vw, 40px);
+    --diagonal: -38deg;
+}
+
+html.dark {
+    color-scheme: dark;
+
+    --paper: #1a1918;
+    --field: #242321;
+    --ink: #ede8dc;
+    --muted: #a8a296;
+    --rule-soft: #4a4743;
+    --red: #f06a55;
+    --on-red: #1a1918;
+
+    --src-0: #f06a55;
+    --src-1: #7fa8f0;
+    --src-2: #6cc39a;
+    --src-3: #e0a84a;
+    --src-4: #c08ce8;
+    --src-5: #ede8dc;
+}

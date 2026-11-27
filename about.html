@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About the methods — Text Mixer</title>
+    <meta name="description" content="A short history of the methods in Text Mixer: Markov chains, cut-up, fold-in, N+7, lipograms, blackout poetry and the cento.">
+    <meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1A1918" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="About the methods — Text Mixer">
+    <meta property="og:description" content="Markov chains, cut-ups, fold-ins, N+7, lipograms, blackout poetry and the cento: where they came from.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="src/js/theme.js"></script>
+    <link rel="stylesheet" href="src/styles/fonts.css">
+    <link rel="stylesheet" href="src/styles/tokens.css">
+    <link rel="stylesheet" href="src/styles/base.css">
+    <link rel="stylesheet" href="src/styles/layout.css">
+    <link rel="stylesheet" href="src/styles/about.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <header class="about-head">
+        <div class="about-head__inner">
+            <a class="about-head__back" href="index.html">← Text Mixer</a>
+            <h1 class="about-head__title">About the<br> methods</h1>
+            <div class="about-head__bar" aria-hidden="true"></div>
+        </div>
+    </header>
+
+    <main class="about" id="main">
+        <p class="about__lede">Every method in Text Mixer follows a rule you can see and adjust. None of them were invented here: each comes from a writer, artist or scientist who treated text as material to cut, count and rearrange. This page is a short history of each, and what it does in this tool.</p>
+
+        <nav class="about__toc" aria-label="Methods on this page">
+            <ul>
+                <li><a href="#markov">Words &amp; Letters</a></li>
+                <li><a href="#cut-up">Cut-up</a></li>
+                <li><a href="#fold-in">Fold-in</a></li>
+                <li><a href="#n-plus-7">N+7</a></li>
+                <li><a href="#lipogram">Lipogram</a></li>
+                <li><a href="#blackout">Blackout</a></li>
+                <li><a href="#cento">Cento</a></li>
+                <li><a href="#word-shuffle">Shuffles</a></li>
+            </ul>
+        </nav>
+
+        <section class="method" id="markov" aria-labelledby="h-markov">
+            <span id="char-ngram" class="anchor"></span>
+            <div class="section-head"><h2 id="h-markov">Words &amp; Letters</h2><span class="method__aka">Markov chains · n-grams</span></div>
+            <p>In 1913 the Russian mathematician Andrey Markov sat down with the opening chapters of Pushkin’s <cite>Eugene Onegin</cite> and counted how often a vowel was followed by a vowel or a consonant. It was one of the first times anyone treated a piece of literature as a sequence of chances, and it gave its name to the Markov chain: a process in which what comes next depends only on what came just before.</p>
+            <p>In 1948 Claude Shannon, founding information theory, turned the idea round. Instead of measuring text, he generated it: choosing each letter, then each word, according to how often it followed the previous ones in real English. The more context he used, the more the output looked like English, while still meaning nothing. Every predictive keyboard since descends from that experiment.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> <em>Letters</em> learns which character follows each run of characters; <em>Words</em> does the same with words. “Memory” is how much context it uses. With several sources, their weights decide how much each one leads.</p>
+            <p class="method__try"><a href="index.html#method=markov">Try Words</a> · <a href="index.html#method=char-ngram">Try Letters</a></p>
+        </section>
+
+        <section class="method" id="cut-up" aria-labelledby="h-cut-up">
+            <div class="section-head"><h2 id="h-cut-up">Cut-up</h2><span class="method__aka">Gysin · Burroughs</span></div>
+            <p>In 1920 the Dada poet Tristan Tzara proposed making a poem by cutting a newspaper article into words, shaking them in a bag and copying them out in the order they came. The idea came back in 1959 at the Beat Hotel in Paris, when the painter Brion Gysin sliced through a pile of newspapers while cutting a mount for a picture and found the strips read as strange new sentences.</p>
+            <p>His friend William S. Burroughs made the method his own, building whole novels from cut-up material in the early 1960s and arguing that cutting a text open let hidden meanings leak out. Musicians picked it up too; David Bowie used cut-ups to write lyrics through the 1970s.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> the text is cut into scraps of a few words (each cut lands a word either side, as scissors would), the scraps are scattered and set two to a line. Every word is kept.</p>
+            <p class="method__try"><a href="index.html#method=cut-up">Try Cut-up</a></p>
+        </section>
+
+        <section class="method" id="fold-in" aria-labelledby="h-fold-in">
+            <div class="section-head"><h2 id="h-fold-in">Fold-in</h2><span class="method__aka">Burroughs</span></div>
+            <p>The fold-in was Burroughs’ variation on the cut-up. Take a page of text, fold it down the middle, lay it over another page, and read straight across: each line begins in one text and ends in the other. Burroughs used it to splice his own pages with other writers’, and to fold a text back on itself so that phrases returned in new company.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> each line starts in one source and finishes in the next. “Fold at” moves the crease; “Straight ↔ Ragged” lets it wander from line to line. With one source, its stanzas (or its two halves) are folded together.</p>
+            <p class="method__try"><a href="index.html#method=fold-in">Try Fold-in</a></p>
+        </section>
+
+        <section class="method" id="n-plus-7" aria-labelledby="h-n-plus-7">
+            <div class="section-head"><h2 id="h-n-plus-7">N+7</h2><span class="method__aka">Oulipo</span></div>
+            <p>The Oulipo (Ouvroir de littérature potentielle, the “workshop of potential literature”) was founded in Paris in 1960 by the writer Raymond Queneau and the mathematician François Le Lionnais. Its members invented constraints — rules that make writing harder in order to make it stranger.</p>
+            <p>N+7, devised by the Oulipian Jean Lescure, is the best known: replace every noun in a text with the noun seven entries later in a dictionary. The grammar survives intact while the meaning slides sideways, and the result depends entirely on which dictionary you use.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> the dictionary is about 9,000 common English nouns from WordNet. N can be anything from 1 to 20, and you can change only some of the nouns. Run it twice for N+14.</p>
+            <p class="method__try"><a href="index.html#method=n-plus-7">Try N+7</a></p>
+        </section>
+
+        <section class="method" id="lipogram" aria-labelledby="h-lipogram">
+            <div class="section-head"><h2 id="h-lipogram">Lipogram</h2><span class="method__aka">Perec · Wright</span></div>
+            <p>A lipogram leaves out a letter. The game is ancient, but its great modern feat is Georges Perec’s 1969 novel <cite>La Disparition</cite>, a full-length mystery about a disappearance written entirely without the letter <em>e</em> — the commonest letter in French. Gilbert Adair’s English translation, <cite>A Void</cite> (1994), keeps the same constraint. Thirty years before Perec, Ernest Vincent Wright had published <cite>Gadsby</cite>, an English novel that also avoids <em>e</em>.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> type one or more letters under the method and every word containing them is removed from your sources before mixing, ignoring case and accents. It works with every method, so the result can never contain those letters — N+7 even skips ahead to the next noun that avoids them.</p>
+            <p class="method__try"><a href="index.html">Try a lipogram</a> (under Method)</p>
+        </section>
+
+        <section class="method" id="blackout" aria-labelledby="h-blackout">
+            <div class="section-head"><h2 id="h-blackout">Blackout</h2><span class="method__aka">Erasure poetry</span></div>
+            <p>Erasure makes a new text by taking an old one away. In 1966 the artist Tom Phillips bought a forgotten Victorian novel, W. H. Mallock’s <cite>A Human Document</cite>, and began painting over its pages, leaving a few words on each to form a new story. He called the result <cite>A Humument</cite> and kept reworking it for half a century. In 1977 the poet Ronald Johnson published <cite>Radi os</cite>, carved out of Milton’s <cite>Paradise Lost</cite>, and Austin Kleon’s newspaper blackout poems brought the form to a wide audience in 2010.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> the Blackout method lays your text out as a page and suggests words to keep. Click any word to keep or cover it — on any result, not only this method’s. The poster draws the solid bars.</p>
+            <p class="method__try"><a href="index.html#method=blackout">Try Blackout</a></p>
+        </section>
+
+        <section class="method" id="cento" aria-labelledby="h-cento">
+            <div class="section-head"><h2 id="h-cento">Cento</h2><span class="method__aka">Patchwork poems</span></div>
+            <p>A cento — Latin for a patchwork garment — is a poem made entirely of lines from other poems. The form was popular in late antiquity. In the fourth century, Proba retold stories from the Bible using only lines and half-lines from Virgil, and the poet Ausonius stitched together a wedding poem from Virgil too, explaining the rules as he went. Poets still write centos today, as tributes, as puzzles and as a way of hearing old lines in new company.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> lines are drawn from your sources in turn, never twice in a row from the same one while another still has lines left; heavier sources lead. Every line is used once.</p>
+            <p class="method__try"><a href="index.html#method=cento">Try Cento</a></p>
+        </section>
+
+        <section class="method" id="word-shuffle" aria-labelledby="h-shuffles">
+            <span id="line-shuffle" class="anchor"></span>
+            <div class="section-head"><h2 id="h-shuffles">Word &amp; line shuffle</h2><span class="method__aka">The hat, the fridge door</span></div>
+            <p>The plainest operations are the oldest: Tzara’s words drawn from a hat, or the fridge-magnet poems people assemble a word at a time. Shuffling keeps every word, or every line, and only changes the order — so whatever surprise you find was already in the text.</p>
+            <p class="method__here"><strong>In Text Mixer:</strong> “Coherence ↔ Chaos” sets how far things move. At 0 nothing changes; at 100 the order is fully random.</p>
+            <p class="method__try"><a href="index.html#method=word-shuffle">Try Word shuffle</a> · <a href="index.html#method=line-shuffle">Try Line shuffle</a></p>
+        </section>
+
+        <section class="method" id="privacy" aria-labelledby="h-privacy">
+            <div class="section-head"><h2 id="h-privacy">Your text</h2></div>
+            <p>Text Mixer runs entirely in your browser. Your text is never sent anywhere: there is no server, no account and no tracking. Your sources, settings and history are saved in this browser only, so they’re there next time; clearing your browser’s site data removes them. Shared recipe links carry the method and settings, never the text.</p>
+        </section>
+
+        <section class="method" id="credits" aria-labelledby="h-credits">
+            <div class="section-head"><h2 id="h-credits">Credits</h2></div>
+            <ul class="credits">
+                <li>Typefaces: <strong>Jost</strong> by indestructible type* and <strong>DM Mono</strong> by Colophon Foundry, both under the SIL Open Font License.</li>
+                <li>The N+7 dictionary is drawn from <strong>WordNet 3.0</strong>, © Princeton University, used under the WordNet licence.</li>
+                <li>Example texts are in the public domain: the King James Bible, Shakespeare, Jane Austen, Carl Sandburg and Emily Dickinson.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__rule"></div>
+        <div class="site-footer__row">
+            <span>Your text never leaves your browser.</span>
+            <a href="index.html">Back to Text Mixer</a>
+        </div>
+    </footer>
+</body>
+</html>

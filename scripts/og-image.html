@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+  Template for assets/og-image.png, the 1200 × 630 preview shown when a link to
+  Text Mixer is shared. To regenerate: serve the project folder, open this page
+  in a browser at 1200 × 630 and take a screenshot (see scripts/README.md).
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Text Mixer — social preview</title>
+<link rel="stylesheet" href="../src/styles/fonts.css">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<link rel="stylesheet" href="../src/styles/base.css">
+<link rel="stylesheet" href="../src/styles/masthead.css">
+<style>
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    .masthead { height: 630px; border-bottom: none; }
+    .masthead__inner { max-width: 1200px; }
+    .masthead__title { left: 150px; bottom: 150px; font-size: 128px; }
+    .masthead__tagline { left: 212px; bottom: 100px; font-size: 32px; }
+    .masthead__rule--a { left: 660px; bottom: 60px; width: 640px; }
+    .masthead__rule--b { left: 700px; bottom: 60px; width: 640px; }
+    .masthead__methods { left: 690px; bottom: 63px; font-size: 14px; }
+    .masthead__bar { left: 880px; bottom: 0; height: 34px; }
+    .og-foot {
+        position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 48px; background: var(--ink); color: var(--paper);
+        font-size: 20px; font-weight: 500; letter-spacing: 0.04em;
+    }
+    .og-foot strong { font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header class="masthead">
+    <div class="masthead__inner">
+        <h1 class="masthead__title">Text<br> Mixer</h1>
+        <p class="masthead__tagline">Cut · Splice · Remix</p>
+        <div class="masthead__rule masthead__rule--a"></div>
+        <div class="masthead__rule masthead__rule--b"></div>
+        <p class="masthead__methods">N-gram · Markov · Cut-up · Fold-in · N+7 · Blackout</p>
+        <div class="masthead__bar"></div>
+        <p class="masthead__intro" style="top: 56px; right: 48px; width: 340px; font-size: 21px; color: var(--ink);">Remix any text with rule-based methods from the cut-up and Oulipo traditions.</p>
+    </div>
+</header>
+<div class="og-foot"><span>Runs in your browser. Your text never leaves it.</span><strong>Text Mixer</strong></div>
+</body>
+</html>

@@ -1,0 +1,559 @@
+/* Source field, examples menu, method picker, sliders, seed and the Mix button. */
+
+/* Source cards */
+.source-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.source-list:focus {
+    outline: none;
+}
+
+.source-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.source-card__head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.source-card__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-bottom: var(--rule-mid) solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    outline: none;
+}
+
+.source-card__name:focus-visible {
+    border-bottom-color: var(--red);
+}
+
+.source-card__weight {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+}
+
+.source-card__weight input {
+    width: 96px;
+    accent-color: var(--red);
+}
+
+.source-card__weight .param__value {
+    min-width: 28px;
+    text-align: right;
+}
+
+.source-card__remove {
+    border-color: transparent;
+}
+
+.source-card__remove:hover {
+    border-color: var(--ink);
+}
+
+.source-card.is-muted .field--source {
+    opacity: 0.5;
+}
+
+.source-list:has(.source-card + .source-card) .field--source {
+    height: 150px;
+}
+
+.add-source {
+    align-self: flex-start;
+}
+
+.field--source {
+    height: 220px;
+    resize: vertical;
+    padding: 18px 20px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.field--source.is-dragover {
+    border-style: dashed;
+    border-color: var(--red);
+}
+
+.field--source.is-invalid {
+    border-color: var(--red);
+}
+
+.meta-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+
+/* Examples menu (native <details>) */
+.examples {
+    position: relative;
+}
+
+.examples summary {
+    list-style: none;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+
+.examples summary::-webkit-details-marker {
+    display: none;
+}
+.examples summary::after {
+    content: ' ▾';
+    text-decoration: none;
+}
+.examples[open] summary::after {
+    content: ' ▴';
+}
+
+.examples__list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 5;
+    width: 260px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: var(--paper);
+    border: var(--rule-mid) solid var(--ink);
+}
+
+.examples__list li + li {
+    border-top: var(--rule-thin) solid var(--rule-soft);
+}
+
+.examples__list button {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    background: none;
+    text-align: left;
+    font-size: 15px;
+}
+
+.examples__list button:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.examples__note {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.examples__list button:hover .examples__note {
+    color: inherit;
+}
+
+/* Method picker: a grid of square cells with 2px ink lines between them */
+.segmented {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    background: var(--ink);
+    border: var(--rule-mid) solid var(--ink);
+}
+
+.segmented__option {
+    min-height: 48px;
+    padding: 6px 8px;
+    border: none;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* A short last row fills the leftover cells. */
+.segmented__option:last-child:nth-child(3n + 1) {
+    grid-column: span 3;
+}
+.segmented__option:last-child:nth-child(3n + 2) {
+    grid-column: span 2;
+}
+
+.segmented__option:hover {
+    background: var(--field);
+}
+
+.segmented__option[aria-checked='true'] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.method-desc {
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-ligatures: none; /* keep "---" as three hyphens */
+}
+
+.method-desc__more {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.method-hint {
+    padding: 10px 14px;
+    border: var(--rule-mid) dashed var(--ink);
+    font-size: 14px;
+}
+
+.method-desc strong {
+    font-weight: 700;
+}
+
+/* Sliders */
+.params {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 4px;
+}
+
+.param {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.param__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.param__value {
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.param input[type='range'] {
+    width: 100%;
+    margin: 0;
+    height: 28px;
+    accent-color: var(--red);
+}
+
+/* Then (second step) */
+.field--select {
+    height: 44px;
+    padding: 0 40px 0 12px;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) 19px,
+        calc(100% - 14px) 19px;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    max-width: 320px;
+}
+
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.steps:empty {
+    display: none;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.step__label {
+    min-width: 72px;
+    font-size: 15px;
+}
+
+.step .field--select {
+    flex: 1;
+}
+
+/* Presets menu */
+.presets__panel {
+    width: 320px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.presets__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.presets__group {
+    padding: 10px 14px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.presets__item {
+    display: flex;
+    border-top: var(--rule-thin) solid var(--rule-soft);
+}
+
+.presets__apply {
+    flex: 1;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    background: none;
+    color: var(--ink);
+    text-align: left;
+    font-size: 15px;
+}
+
+.presets__delete {
+    width: 44px;
+    border: none;
+    background: none;
+    color: var(--muted);
+    font-size: 20px;
+}
+
+.presets__apply:hover,
+.presets__delete:hover {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.presets__apply:hover .examples__note {
+    color: inherit;
+}
+
+.presets__save {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px 14px;
+    border-top: var(--rule-mid) solid var(--ink);
+}
+
+.presets__save-row {
+    display: flex;
+    gap: 8px;
+}
+
+.presets__save-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Lipogram */
+.lipogram {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.lipogram__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 15px;
+}
+
+.field--letters {
+    width: 96px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+}
+
+.lipogram__note {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Seed */
+.seed-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.field--seed {
+    width: 110px;
+    height: 44px;
+    padding: 0 10px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--rule-mid) solid var(--ink);
+    background: transparent;
+}
+
+.icon-btn[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.icon-btn .icon--unlocked {
+    display: block;
+}
+.icon-btn .icon--locked {
+    display: none;
+}
+.icon-btn[aria-pressed='true'] .icon--unlocked {
+    display: none;
+}
+.icon-btn[aria-pressed='true'] .icon--locked {
+    display: block;
+}
+
+.seed-row .text-btn {
+    margin-left: auto;
+}
+
+/* Mix */
+.mix-btn {
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    border: none;
+    background: var(--red);
+    color: var(--on-red);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition:
+        transform 0.1s,
+        filter 0.15s;
+}
+
+.mix-btn:hover {
+    filter: brightness(1.08);
+}
+
+.mix-btn:active {
+    transform: translateY(2px);
+}
+
+.mix-btn kbd {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+@media (max-width: 759px) {
+    .field--source {
+        height: 180px;
+        padding: 14px 16px;
+    }
+
+    .source-card__head {
+        flex-wrap: wrap;
+        gap: 4px 12px;
+    }
+
+    .source-card__name {
+        flex-basis: calc(100% - 56px);
+    }
+
+    .source-card__weight {
+        order: 3;
+        flex: 1 1 100%;
+    }
+
+    .source-card__weight input {
+        flex: 1;
+    }
+
+    /* Method picker scrolls sideways instead of squeezing */
+    .segmented {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        background: none;
+        border: none;
+        margin: 0 calc(-1 * var(--gutter));
+        padding: 0 var(--gutter) 4px;
+    }
+
+    .segmented__option,
+    .segmented__option:last-child {
+        flex: none;
+        grid-column: auto;
+        min-height: 44px;
+        padding: 0 16px;
+        border: var(--rule-mid) solid var(--ink);
+    }
+
+    .method-desc {
+        font-size: 15px;
+    }
+
+    .mix-btn {
+        height: 64px;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .mix-btn kbd {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mix-btn {
+        transition: none;
+    }
+}

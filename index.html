@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Mixer — cut, splice and remix any text</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <meta name="description" content="Remix any text with rule-based methods: Markov chains, cut-up, fold-in, N+7, blackout, cento, lipograms and shuffles. Runs entirely in your browser.">
+    <meta name="theme-color" content="#F4F1E8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1A1918" media="(prefers-color-scheme: dark)">
+
+    <!-- Link previews. After deploying, make og:image and og:url absolute (see README, "Publishing"). -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Text Mixer — cut, splice and remix any text">
+    <meta property="og:description" content="Markov chains, cut-ups, fold-ins, N+7, blackout poetry and more. Runs in your browser; your text never leaves it.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Text Mixer: the title set on a diagonal with a red bar, and the words Cut · Splice · Remix.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Runs before first paint so dark mode doesn't flash light. Classic script, not a module. -->
+    <script src="src/js/theme.js"></script>
+
+    <link rel="preload" href="assets/fonts/jost-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="src/styles/fonts.css">
+    <link rel="stylesheet" href="src/styles/tokens.css">
+    <link rel="stylesheet" href="src/styles/base.css">
+    <link rel="stylesheet" href="src/styles/masthead.css">
+    <link rel="stylesheet" href="src/styles/layout.css">
+    <link rel="stylesheet" href="src/styles/controls.css">
+    <link rel="stylesheet" href="src/styles/output.css">
+
+    <script type="module" src="src/js/main.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#sourceList">Skip to the mixer</a>
+
+    <!-- Hidden icon sprite; used via <use href="#i-…"> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></symbol>
+        <symbol id="i-remix" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v14"/><path d="M6 12l6 6 6-6"/></symbol>
+        <symbol id="i-unlocked" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
+        <symbol id="i-locked" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+        <symbol id="i-poster" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><path d="M8 17L16 9"/></symbol>
+        <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></symbol>
+        <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    </svg>
+
+    <header class="masthead">
+        <div class="masthead__inner">
+            <h1 class="masthead__title">Text<br> Mixer</h1>
+            <p class="masthead__tagline">Cut · Splice · Remix</p>
+            <div class="masthead__rule masthead__rule--a" aria-hidden="true"></div>
+            <div class="masthead__rule masthead__rule--b" aria-hidden="true"></div>
+            <p class="masthead__methods">N-gram · Markov · Cut-up · Fold-in · N+7</p>
+            <div class="masthead__bar" id="mastheadBar" aria-hidden="true"></div>
+            <p class="masthead__intro">Paste any text — a poem, a letter, a lyric — and remix it with rule-based methods from the cut-up and Oulipo traditions.</p>
+        </div>
+    </header>
+
+    <main class="workspace">
+
+        <!-- Input side -->
+        <section class="panel panel--input" aria-label="Input">
+            <div class="block">
+                <div class="section-head">
+                    <h2 id="sourceHeading">Source</h2>
+                    <details class="examples" id="examples">
+                        <summary>Try an example</summary>
+                        <ul class="examples__list" id="examplesList"></ul>
+                    </details>
+                </div>
+                <!-- Source cards are rendered by src/js/ui/sources.js -->
+                <div class="source-list" id="sourceList" tabindex="-1"></div>
+                <button type="button" class="text-btn add-source" id="addSource">+ Add another source</button>
+            </div>
+
+            <div class="block">
+                <div class="section-head">
+                    <h2 id="methodHeading">Method</h2>
+                    <details class="examples presets" id="presetsMenu">
+                        <summary>Presets</summary>
+                        <div class="examples__list presets__panel">
+                            <ul class="presets__list" id="presetList"></ul>
+                            <form class="presets__save" id="presetSave">
+                                <label class="label" for="presetName">Save the current settings</label>
+                                <div class="presets__save-row">
+                                    <input type="text" id="presetName" class="field field--line" maxlength="40" placeholder="Name this preset" autocomplete="off">
+                                    <button type="submit" class="action-btn action-btn--solid"><span>Save</span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </details>
+                </div>
+                <!-- Options are rendered from src/js/algorithms/index.js -->
+                <div class="segmented" id="modeGroup" role="radiogroup" aria-labelledby="methodHeading"></div>
+                <p class="method-desc" id="methodDesc"></p>
+                <p class="method-hint" id="methodHint" hidden></p>
+                <div class="params" id="params"></div>
+                <div class="lipogram">
+                    <span class="label" id="stepsHeading">Further steps</span>
+                    <div class="steps" id="stepList" role="group" aria-labelledby="stepsHeading"></div>
+                    <button type="button" class="text-btn add-source" id="addStep">+ Add a step</button>
+                    <p class="lipogram__note" id="thenNote"></p>
+                </div>
+                <div class="lipogram">
+                    <label class="label" for="avoidInput">Lipogram</label>
+                    <div class="lipogram__row">
+                        <span id="avoidLead">Leave out every word containing</span>
+                        <input id="avoidInput" class="field field--letters" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="avoidLead avoidNote">
+                    </div>
+                    <p class="lipogram__note" id="avoidNote"></p>
+                </div>
+                <div class="seed-row">
+                    <label class="label" for="seedInput">Seed</label>
+                    <input id="seedInput" class="field field--seed" type="text" inputmode="numeric" autocomplete="off" aria-describedby="seedHelp">
+                    <button type="button" class="icon-btn" id="seedLock" aria-pressed="false" aria-label="Lock seed">
+                        <svg class="icon icon--unlocked" aria-hidden="true"><use href="#i-unlocked"/></svg>
+                        <svg class="icon icon--locked" aria-hidden="true"><use href="#i-locked"/></svg>
+                    </button>
+                    <button type="button" class="text-btn" id="newSeed">New seed</button>
+                    <span class="sr-only" id="seedHelp">The same text, method, settings and seed always give the same result. Lock the seed to keep it between mixes.</span>
+                </div>
+            </div>
+
+            <button type="button" class="mix-btn" id="mixBtn">
+                <span>Mix it up</span><kbd id="mixShortcut" aria-hidden="true">Ctrl ↵</kbd>
+            </button>
+        </section>
+
+        <!-- Output side -->
+        <section class="panel panel--output" aria-label="Output">
+            <div class="block">
+                <div class="section-head">
+                    <h2 id="resultHeading">Result</h2>
+                    <span class="mono-meta" id="resultMeta"></span>
+                </div>
+                <div class="result is-empty" id="outputBox" aria-labelledby="resultHeading" tabindex="-1">Your mixed text will appear here.</div>
+                <div class="result-editor" id="resultEditor" hidden>
+                    <label class="sr-only" for="editorText">Edit the result</label>
+                    <textarea id="editorText" class="field field--editor" spellcheck="true" dir="auto" aria-describedby="editorHelp"></textarea>
+                    <div class="editor-bar">
+                        <span class="editor-bar__help" id="editorHelp">Unchanged lines keep their sources, locks and blackout. <span class="nowrap" id="editorShortcut">Ctrl + Enter to finish · Esc to cancel</span></span>
+                        <span class="editor-bar__buttons">
+                            <button type="button" class="text-btn" id="editCancel">Cancel</button>
+                            <button type="button" class="action-btn action-btn--solid" id="editDone"><span>Done</span></button>
+                        </span>
+                    </div>
+                </div>
+                <ul class="source-legend" id="sourceLegend" aria-label="Sources in this result" hidden></ul>
+                <div class="result-foot" id="resultFoot" hidden>
+                    <p class="lock-hint" id="lockHint"></p>
+                    <span class="result-foot__right">
+                        <button type="button" class="text-btn" id="editBtn">Edit text</button>
+                        <button type="button" class="text-btn" id="eraseBtn" aria-pressed="false">Black out</button>
+                        <button type="button" class="text-btn" id="compareBtn">Compare</button>
+                        <button type="button" class="text-btn" id="sourcesToggle" aria-pressed="false" hidden>Show sources</button>
+                        <span class="mono-meta" id="resultCount"></span>
+                    </span>
+                </div>
+                <div class="result-actions" id="outputActions" hidden>
+                    <button type="button" class="action-btn" id="copyBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+                    <button type="button" class="action-btn" id="remixBtn"><svg class="icon" aria-hidden="true"><use href="#i-remix"/></svg><span>Re-mix</span></button>
+                    <button type="button" class="action-btn" id="useAsInputBtn"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg><span>Use as input</span></button>
+                    <details class="menu" id="saveMenu">
+                        <summary class="action-btn"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Save</span></summary>
+                        <ul class="menu__list">
+                            <li><button type="button" data-format="txt">Text file<span class="menu__note">.txt — just the result</span></button></li>
+                            <li><button type="button" data-format="md">Markdown<span class="menu__note">.md — result plus its recipe</span></button></li>
+                        </ul>
+                    </details>
+                    <button type="button" class="action-btn" id="posterBtn"><svg class="icon" aria-hidden="true"><use href="#i-poster"/></svg><span>Poster</span></button>
+                    <button type="button" class="action-btn" id="shareBtn" title="Copy a link with this method, settings and seed — not your text"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Share recipe</span></button>
+                </div>
+                <p class="status" id="status" role="status"></p>
+            </div>
+
+            <div class="block" id="historySection" hidden>
+                <div class="section-head">
+                    <h2>History</h2>
+                    <button type="button" class="text-btn" id="historyClear">Clear</button>
+                </div>
+                <ol class="history" id="historyList"></ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- Screen-reader announcements for new results (kept separate from the visible status line) -->
+    <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+    <dialog class="poster-dialog" id="posterDialog" aria-labelledby="posterHeading">
+        <form method="dialog" class="poster-dialog__inner">
+            <div class="section-head">
+                <h2 id="posterHeading">Poster</h2>
+                <button class="text-btn" value="close">Close</button>
+            </div>
+            <div class="poster-dialog__body">
+                <div class="poster-preview">
+                    <canvas id="posterCanvas" role="img" aria-label="Poster preview"></canvas>
+                </div>
+                <div class="poster-options">
+                    <fieldset class="choice">
+                        <legend class="label">Format</legend>
+                        <label><input type="radio" name="posterFormat" value="square" checked> Square <span class="choice__note">1080 × 1080 · social posts</span></label>
+                        <label><input type="radio" name="posterFormat" value="portrait"> Portrait <span class="choice__note">1080 × 1350 · social posts</span></label>
+                        <label><input type="radio" name="posterFormat" value="a4"> A4 <span class="choice__note">2480 × 3508 · print at 300 dpi</span></label>
+                    </fieldset>
+                    <fieldset class="choice">
+                        <legend class="label">Colours</legend>
+                        <label><input type="radio" name="posterTheme" value="light" checked> Paper</label>
+                        <label><input type="radio" name="posterTheme" value="dark"> Ink</label>
+                    </fieldset>
+                    <div class="poster-title">
+                        <label class="label" for="posterTitleInput">Title</label>
+                        <input type="text" id="posterTitleInput" class="field field--line" maxlength="40" placeholder="Text Mixer" autocomplete="off">
+                    </div>
+                    <fieldset class="choice" id="posterSourcesField">
+                        <legend class="label">Sources</legend>
+                        <label><input type="checkbox" id="posterSources"> Mark which source each part came from <span class="choice__note" id="posterSourcesNote"></span></label>
+                    </fieldset>
+                    <p class="status" id="posterNote" role="status"></p>
+                    <button type="button" class="mix-btn" id="posterDownload"><span>Download PNG</span></button>
+                    <button type="button" class="text-btn poster-svg" id="posterSvg">Download SVG (for design software)</button>
+                </div>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="poster-dialog compare-dialog" id="compareDialog" aria-labelledby="compareHeading">
+        <form method="dialog" class="poster-dialog__inner">
+            <div class="section-head">
+                <h2 id="compareHeading">Compare</h2>
+                <span class="compare-head__right">
+                    <button type="button" class="text-btn" id="compareMore">Four more</button>
+                    <button class="text-btn" value="close">Close</button>
+                </span>
+            </div>
+            <p class="lipogram__note" id="compareNote">Four variants with the same settings and different seeds. Locked lines stay the same in every one.</p>
+            <div class="compare-grid" id="compareGrid"></div>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="site-footer__rule"></div>
+        <div class="site-footer__row">
+            <span>Your text never leaves your browser.</span>
+            <span><a href="about.html">About the methods</a> · <span id="footerShortcut">Ctrl + Enter to mix</span></span>
+        </div>
+    </footer>
+</body>
+</html>

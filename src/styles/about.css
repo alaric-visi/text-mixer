@@ -1,0 +1,156 @@
+/* About the methods page */
+
+.about-head {
+    position: relative;
+    overflow: hidden;
+    height: 340px;
+    border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.about-head__inner {
+    position: relative;
+    max-width: var(--page-max);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+}
+
+.about-head__back {
+    position: absolute;
+    top: 28px;
+    left: var(--gutter);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.about-head__title {
+    position: absolute;
+    left: calc(var(--gutter) + 60px);
+    bottom: 36px;
+    transform: rotate(-20deg);
+    transform-origin: left bottom;
+    font-size: clamp(40px, 6.5vw, 76px);
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.about-head__bar {
+    position: absolute;
+    left: 64%;
+    bottom: -12px;
+    width: 900px;
+    height: 24px;
+    background: var(--red);
+    transform: rotate(-20deg);
+    transform-origin: left center;
+}
+
+.about {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px var(--gutter) 48px;
+    box-sizing: content-box;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.about__lede {
+    font-size: 20px;
+    line-height: 1.55;
+}
+
+.about__toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 16px 0;
+    list-style: none;
+    border-top: var(--rule-thin) solid var(--ink);
+    border-bottom: var(--rule-thin) solid var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.method {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    scroll-margin-top: 24px;
+}
+
+.method:target .section-head {
+    border-bottom-color: var(--red);
+}
+
+.anchor {
+    display: block;
+    position: relative;
+    top: -24px;
+}
+
+.method p,
+.credits li {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.method cite {
+    font-style: italic;
+}
+
+.method__aka {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.method__here {
+    padding: 14px 18px;
+    background: var(--field);
+    border: var(--rule-thin) solid var(--rule-soft);
+}
+
+.method__try {
+    font-weight: 600;
+}
+
+.credits {
+    margin: 0;
+    padding-left: 20px;
+}
+
+@media (max-width: 759px) {
+    .about-head {
+        height: 220px;
+    }
+
+    .about-head__title {
+        left: var(--gutter);
+        bottom: 34px;
+        transform: rotate(-12deg);
+    }
+
+    .about-head__bar {
+        left: 58%;
+        bottom: -6px;
+        width: 400px;
+        height: 14px;
+        transform: rotate(-12deg);
+    }
+
+    .about__lede {
+        font-size: 18px;
+    }
+
+    .method p,
+    .credits li {
+        font-size: 16px;
+    }
+}
